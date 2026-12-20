@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr Vale — Ring Pilot</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="800" aria-label="Zephyr Vale flight game canvas"></canvas>
+  <section id="menu" class="panel">
+    <p class="eyebrow">A COMPLETE BROWSER FLIGHT GAME</p>
+    <h1>ZEPHYR VALE</h1>
+    <p class="subtitle">Ring Pilot &mdash; take off, thread every glowing ring, manage fuel and wind, then grease the landing.</p>
+    <div id="courseCards"></div>
+    <div class="menuRow">
+      <button id="flyButton" type="button">TAKE OFF</button>
+      <button id="howButton" type="button">CONTROLS</button>
+      <label class="check"><input id="soundToggle" type="checkbox" checked> Sound</label>
+    </div>
+    <p id="bestLine" class="best"></p>
+  </section>
+  <section id="help" class="panel hidden">
+    <h2>Controls</h2>
+    <table>
+      <tr><td>Throttle</td><td>W / S or Shift / Ctrl</td><td>Pitch</td><td>&uarr; climb &middot; &darr; dive</td></tr>
+      <tr><td>Bank &amp; turn</td><td>A / D or &larr; / &rarr;</td><td>Boost</td><td>Space (burns fuel)</td></tr>
+      <tr><td>Brake</td><td>B</td><td>Landing gear</td><td>G</td></tr>
+      <tr><td>Camera</td><td>C chase / cockpit</td><td>Pause</td><td>P or Esc</td></tr>
+      <tr><td>Restart</td><td>R</td><td>Mute</td><td>M</td></tr>
+    </table>
+    <p>Mouse: hold and drag to steer. Touch: on-screen stick, throttle slider and buttons appear on small screens.
+       Fly through rings in order &mdash; the centre pays a bonus. Below 55 knots you will stall.
+       Land gently on the home runway with gear down to finish the sortie.</p>
+    <button id="closeHelp" type="button">BACK</button>
+  </section>
+  <section id="result" class="panel hidden">
+    <p class="eyebrow">SORTIE COMPLETE</p>
+    <h2 id="resultTitle">Gold Medal</h2>
+    <div id="resultBody"></div>
+    <div class="menuRow">
+      <button id="againButton" type="button">FLY AGAIN</button>
+      <button id="menuButton" type="button">COURSES</button>
+    </div>
+  </section>
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="stickKnob"></div></div>
+    <div id="touchButtons">
+      <button data-act="boost" type="button">BOOST</button>
+      <button data-act="brake" type="button">BRAKE</button>
+      <button data-act="gear" type="button">GEAR</button>
+      <button data-act="pause" type="button">II</button>
+    </div>
+    <input id="throttleSlider" type="range" min="0" max="100" value="55" aria-label="Throttle">
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
